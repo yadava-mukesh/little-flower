@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#17152d"><title>A Little Flower For You</title>
+<style>
+:root{--night:#17152d;--pink:#f5a8ca;--rose:#d66da7;--lav:#c8a9f2;--gold:#ffe5a1;--green:#7fc49a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:#fff}
+body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#44335d 0,#26213f 38%,#17152d 78%);display:grid;place-items:center}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 18% 20%,#f4c5e20c 0 2px,transparent 3px),radial-gradient(circle at 78% 15%,#fff2 0 1px,transparent 2px)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff5d9;box-shadow:0 0 9px 2px #fff7;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.55)}}
+.wrap{position:relative;z-index:1;width:min(94vw,560px);min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 14px 24px}
+.eyebrow{font:11px/1.4 system-ui,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#eac9e9b8;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,42px);font-weight:400;line-height:1.15;margin:0;color:#fff0f8;text-shadow:0 0 28px #f4b5dd66}
+.subtitle{font:13px system-ui,sans-serif;letter-spacing:1px;color:#e7d5edb8;margin:12px 0 0}
+.garden{position:relative;width:420px;height:410px;max-width:96vw;margin:0 auto -3px;perspective:900px}
+.glow{position:absolute;width:270px;height:230px;left:50%;top:30px;transform:translateX(-50%);background:radial-gradient(ellipse,#f5a8ca28,transparent 70%);filter:blur(12px);opacity:0;transition:opacity 2s}
+.bloomed .glow{opacity:1}
+.stem{position:absolute;left:calc(50% - 4px);top:190px;width:8px;height:0;border-radius:100%;background:linear-gradient(90deg,#427d65,#a2d69b,#467e5e);transform:rotate(5deg);transform-origin:top;transition:height 1.7s ease 1s}
+.bloomed .stem{height:165px}
+.leaf{position:absolute;width:76px;height:34px;top:285px;left:calc(50% + 1px);background:linear-gradient(140deg,#b4dfa0,#438b69);border-radius:100% 0 100% 0;transform:rotate(-20deg) scale(0);transform-origin:left center;transition:transform .9s ease 2s;box-shadow:inset 0 0 10px #fff4}
+.leaf.two{left:auto;right:calc(50% + 1px);top:315px;transform:rotate(195deg) scale(0);transition-delay:2.2s}
+.bloomed .leaf{transform:rotate(-20deg) scale(1)}.bloomed .leaf.two{transform:rotate(195deg) scale(1)}
+.flower-head{position:absolute;left:50%;top:177px;width:0;height:0;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 12px #130d2b55)}
+.petal-position{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--a)) translateY(-5px)}
+.petal{position:absolute;left:-43px;top:-139px;width:86px;height:145px;border-radius:55% 55% 44% 44%;transform:scale(.08,.08);transform-origin:50% 100%;opacity:.65;transition:transform 1.25s cubic-bezier(.2,.85,.25,1.2),opacity .8s;transition-delay:var(--d);background:linear-gradient(150deg,#fff0fa 0%,#f6b6d7 32%,#d978b1 72%,#a85c9f 100%);border:1px solid #ffe8f4a6;box-shadow:inset 0 4px 12px #fff8,inset 0 -9px 16px #9d4e9850}
+.petal-position:nth-child(3n) .petal{background:linear-gradient(150deg,#fff2fc,#dfbdf4 48%,#a77bc9)}
+.petal-position:nth-child(3n+2) .petal{background:linear-gradient(150deg,#fff4e9,#f7c2d0 45%,#d57ba5)}
+.bloomed .petal{transform:scale(1,1);opacity:1}
+.label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;text-align:center;color:#713e70;transform:rotate(calc(var(--a) * -1));font:700 9px/1.15 system-ui,sans-serif;padding:18px 7px 13px;text-shadow:0 1px #fff8;white-space:normal}
+.label small{font:8px system-ui,sans-serif;letter-spacing:.4px;opacity:.8}
+.core{position:absolute;z-index:5;left:50%;top:50%;width:64px;height:64px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle at 35% 30%,#fff9c8,#ffd36d 42%,#dc9740 78%);box-shadow:0 0 20px #ffd77c,0 0 50px #ffcf6a88;transition:transform .8s cubic-bezier(.2,.8,.2,1.3) 1.45s}
+.bloomed .core{transform:translate(-50%,-50%) scale(1)}
+.core:after{content:'✦';color:#fff5cf;position:absolute;inset:0;display:grid;place-items:center;font-size:26px;text-shadow:0 0 10px #fff}
+.note{min-height:64px;max-width:420px;margin:0 auto;color:#fff0f8;opacity:0;transform:translateY(10px);transition:all 1.2s ease 2.4s;font-size:clamp(17px,4vw,21px);line-height:1.5;font-style:italic;text-shadow:0 2px 18px #f7b5df55}
+.bloomed .note{opacity:1;transform:translateY(0)}
+.signature{font:10px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e8cde5a6;margin-top:8px;opacity:0;transition:opacity 1s 3s}.bloomed .signature{opacity:1}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+button{border:1px solid #f5d9ed55;border-radius:99px;padding:11px 18px;color:#fff4fb;background:#ffffff12;backdrop-filter:blur(12px);font:12px system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;transition:background .2s,transform .2s}
+button:hover{background:#ffffff25;transform:translateY(-2px)}button.primary{background:linear-gradient(120deg,#d77db2,#9e78c7);border-color:#ffffff55;box-shadow:0 5px 22px #d77db244}
+.hint{font:10px system-ui,sans-serif;color:#e8d5e8a0;margin-top:13px}
+.fall{position:fixed;top:-30px;z-index:0;pointer-events:none;color:#f9cce2;animation:fall var(--t) linear var(--delay) infinite;opacity:0}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+@media(max-height:700px){.wrap{min-height:100svh;padding:12px}.garden{height:330px;transform:scale(.78);margin-top:-12px;margin-bottom:-28px}.eyebrow{margin-bottom:7px}.subtitle{margin-top:7px}.controls{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div class="sky" id="sky"></div>
+<main class="wrap">
+  <div class="eyebrow">A tiny surprise, just for you</div>
+  <h1>Some feelings bloom<br>in every language.</h1>
+  <p class="subtitle">A little flower carrying one simple thought.</p>
+  <section class="garden" aria-label="An animated flower with twelve multilingual petals">
+    <div class="glow"></div><div class="stem"></div><div class="leaf"></div><div class="leaf two"></div>
+    <div class="flower-head" id="flower"><div class="core"></div></div>
+  </section>
+  <div class="note" id="note">If I could say it in every language,<br>I would. <span style="color:#ffc4df">♡</span></div>
+  <div class="signature">With a little warmth · always</div>
+  <div class="controls">
+    <button class="primary" id="bloomBtn">✿ &nbsp; Tap to bloom</button>
+    <button id="replayBtn">↻ &nbsp; Replay</button>
+    <button id="musicBtn" aria-pressed="false">♫ &nbsp; Gentle music: off</button>
+  </div>
+  <div class="hint">Tap a petal to see its message · Made with care</div>
+</main>
+<script>
+const words=[
+ ['I like you','English'],['Me gustas','Spanish'],['Je t’aime','French'],['Ich mag dich','German'],
+ ['Mi piaci','Italian'],['Gosto de você','Portuguese'],['好きです','Japanese'],['좋아해요','Korean'],
+ ['我喜欢你','Chinese'],['मुझे तुम पसंद हो','Hindi'],['আমি তোমাকে পছন্দ করি','Bengali'],['Ты мне нравишься','Russian']
+];
+const flower=document.getElementById('flower');
+words.forEach(([phrase,lang],i)=>{const angle=i*30;const pos=document.createElement('div');pos.className='petal-position';pos.style.setProperty('--a',angle+'deg');pos.style.setProperty('--d',(i*.095)+'s');const p=document.createElement('div');p.className='petal';const label=document.createElement('div');label.className='label';label.style.setProperty('--a',angle+'deg');label.innerHTML=`<span>${phrase}</span><small>${lang}</small>`;p.appendChild(label);pos.appendChild(p);flower.appendChild(pos);p.addEventListener('click',()=>{document.getElementById('note').innerHTML=`“${phrase}”<br><span style="font-size:12px;font-style:normal;opacity:.7">${lang} · I like you</span>`});});
+const sky=document.getElementById('sky');for(let i=0;i<75;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.opacity=.2+Math.random()*.7;s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=2+Math.random()*4+'s';sky.appendChild(s)}
+for(let i=0;i<20;i++){const f=document.createElement('div');f.className='fall';f.textContent=Math.random()>.5?'✿':'❀';f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*15)+'px';f.style.setProperty('--t',(9+Math.random()*13)+'s');f.style.setProperty('--delay',(-Math.random()*20)+'s');f.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(f)}
+const garden=document.querySelector('.garden'),bloomBtn=document.getElementById('bloomBtn'),replayBtn=document.getElementById('replayBtn');
+function bloom(){garden.classList.remove('bloomed');void garden.offsetWidth;setTimeout(()=>garden.classList.add('bloomed'),80);bloomBtn.textContent='✿  Blooming…';setTimeout(()=>bloomBtn.textContent='✿  Bloom again',3000)}
+bloomBtn.addEventListener('click',bloom);replayBtn.addEventListener('click',()=>{document.getElementById('note').innerHTML='If I could say it in every language,<br>I would. <span style="color:#ffc4df">♡</span>';bloom()});
+// A quiet original three-note ambient motif generated in-browser; no audio files required.
+let audioCtx=null,oscillators=[],musicOn=false,musicTimer=null;const musicBtn=document.getElementById('musicBtn');
+function playTone(freq,start,duration,volume=.025){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,audioCtx.currentTime+start);gain.gain.linearRampToValueAtTime(volume,audioCtx.currentTime+start+.12);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+start+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(audioCtx.currentTime+start);osc.stop(audioCtx.currentTime+start+duration+.05);oscillators.push(osc)}
+function melody(){if(!musicOn)return;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];notes.forEach((n,i)=>playTone(n,i*.48,.9,.018));musicTimer=setTimeout(melody,notes.length*480+1200)}
+musicBtn.addEventListener('click',async()=>{if(!musicOn){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;musicBtn.textContent='♫  Gentle music: on';musicBtn.setAttribute('aria-pressed','true');melody()}else{musicOn=false;clearTimeout(musicTimer);if(audioCtx)await audioCtx.suspend();musicBtn.textContent='♫  Gentle music: off';musicBtn.setAttribute('aria-pressed','false')}});
+setTimeout(bloom,700);
+</script></body></html>
